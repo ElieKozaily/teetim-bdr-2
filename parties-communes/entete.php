@@ -1,6 +1,19 @@
 <?php
 // Inclure les fichiers de librairies requis
-include('lib/i18n.lib.php');
+include_once('lib/i18n.lib.php');
+include_once('lib/sql.lib.php');
+/**************** GESTION DU PAINER **************************/
+
+// obetnir un objet de connextion BD
+
+$cnx = connexion();
+// on génère un numéro de série pour un panier (reconnaitre les paniers de chacun)
+
+$numeroPanier = uniqid("teetim", true);
+//Le sauvgarder en cookie
+setcookie("teetim-panier", $numeroPanier, time() + 365*24*3600);
+// Et sur la BD (insérer un enregistrenebt)
+creer($cnx, "INSERT INTO panier VALUES (NULL, ?, NOW())", [$numeroPanier]);
 
 $languesDispo = obtenirLanguesDisponibles();
 $langue = determinerLangue($languesDispo);

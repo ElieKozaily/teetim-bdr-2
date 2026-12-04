@@ -17,20 +17,49 @@ const BD = "teetim";
         ]);
     }
 
-    function requete(){
+    /** Soumet une requête paramétré au servur bd (base de donée)
+     * @param PDO $cnc Onjet de connexion
+     * @param string Chaine contenant une comancr Sql
+     * @param array Tableau contenant les valeurs de remplacent dams la requêtr sq;+
+     */
+
+    function requete($cnx, $req, $param=[]){
+        $stmt = $cnx ->prepare($req);
+        if($stmt === false){
+            return false;
+        }
+        return $stmt->execute($param) ? $stmt : false;
+
 
     }
 
-    function creer(){
+     /** Soumet une requête paramétré au servur bd (base de donée)
+     * @param PDO $cnc Onjet de connexion
+     * @param string Chaine contenant une comancr Sql
+     * @param array Tableau contenant les valeurs de remplacent dams la requêtr sq;
+     * @return
+     */
+
+    function creer($cnx, $req, $param=[]){
+        $res = requete($cnx, $req, $param);
+        if($res === false){
+            return false;
+        }
+        return $cnx->lastInsertId();
 
     }
 
-    function lire(){
+    function lire($cnx, $req, $param=[]){
+        $res = requete($cnx, $req, $param);
+        if($res===false){
+            return false;
+        }
+        return $res -> fetchAll();
 
     }
 
     function modifier(){
-
+        
     }
 
     function suprimmer(){
